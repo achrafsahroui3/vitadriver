@@ -62,7 +62,15 @@
         h1 { font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem; }
         p.subtitle { color: #94a3b8; font-size: 1.1rem; margin-bottom: 2rem; }
 
-        /* زر التحميل الرئيسي */
+        /* أزرار التحميل */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
         .download-btn {
             display: inline-flex;
             align-items: center;
@@ -76,7 +84,6 @@
             text-decoration: none;
             transition: transform 0.3s, box-shadow 0.3s;
             box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
-            margin-bottom: 1rem;
             cursor: pointer;
             border: none;
             width: 100%;
@@ -89,6 +96,17 @@
         }
         
         .download-btn i { font-size: 1.5rem; }
+
+        /* زر الآيفون */
+        .download-btn.ios {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+        }
+
+        .download-btn.ios:hover {
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.3);
+        }
 
         .file-info {
             font-size: 0.85rem;
@@ -156,15 +174,23 @@
                 <i class="fas fa-motorcycle"></i>
             </div>
             <h1>VitaDriver</h1>
-            <p class="subtitle">أسرع تطبيق توصيل في الجزائر 🇩</p>
+            <p class="subtitle">أسرع تطبيق توصيل في الجزائر 🇩🇿</p>
         </div>
 
-        <!-- زر التحميل المباشر -->
-        <!-- عند الضغط عليه، ينزل الملف فوراً -->
-        <button onclick="startDownload()" class="download-btn">
-            <i class="fas fa-download"></i>
-            تحميل التطبيق الآن
-        </button>
+        <!-- أزرار التحميل -->
+        <div class="buttons">
+            <!-- زر الأندرويد: ينزل الملف فوراً -->
+            <button onclick="startDownload()" class="download-btn">
+                <i class="fab fa-android"></i>
+                تحميل لأندرويد
+            </button>
+
+            <!-- زر الآيفون: يفتح الرابط في صفحة جديدة -->
+            <a href="https://vitedriver-wep.vercel.app/" target="_blank" rel="noopener" class="download-btn ios">
+                <i class="fab fa-apple"></i>
+                نسخة الويب للآيفون
+            </a>
+        </div>
         
         <div class="file-info">
             الإصدار 1.0 • حجم 15MB • Android 5+
@@ -188,13 +214,9 @@
     </div>
 
     <script>
-        // دالة التحميل المباشر
+        // دالة التحميل المباشر (أندرويد)
         function startDownload() {
-            // هذا السطر هو المسؤول عن بدء التحميل فوراً
             window.location.href = 'downloads/ViteDriver.apk';
-            
-            // رسالة تأكيد اختيارية (يمكن حذفها إذا أردت تحميلاً صامتاً تماماً)
-            // setTimeout(() => alert('بدأ التحميل... تأكد من شريط الإشعارات'), 500);
         }
     </script>
 
